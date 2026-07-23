@@ -8,7 +8,7 @@ import AdminDashboard from './components/AdminDashboard';
 import Settings from './components/Settings';
 
 function AppContent() {
-  const { user, profile, loading } = useAuth();
+  const { user, profile } = useAuth();
   const [authView, setAuthView] = useState<'login' | 'signup'>('login');
   const [currentPage, setCurrentPage] = useState<'dashboard' | 'settings'>('dashboard');
 

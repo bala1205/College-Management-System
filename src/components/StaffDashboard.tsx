@@ -11,7 +11,7 @@ export default function StaffDashboard() {
   const [activeTab, setActiveTab] = useState<Tab>('marks');
   const [students, setStudents] = useState<Student[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [_loading, setLoading] = useState(false);
   const [showMarkModal, setShowMarkModal] = useState(false);
   const [showAnnouncementModal, setShowAnnouncementModal] = useState(false);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);

@@ -9,7 +9,7 @@ export default function StudentDashboard() {
   const [internalMarks, setInternalMarks] = useState<InternalMark[]>([]);
   const [semesterMarks, setSemesterMarks] = useState<SemesterMark[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [_loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<'internal' | 'semester'>('internal');
 
   useEffect(() => {

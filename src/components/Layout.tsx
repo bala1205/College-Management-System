@@ -11,7 +11,7 @@ type Props = {
 };
 
 export function Layout({ children, title, subtitle }: Props) {
-  const { profile, student, staff, signOut } = useAuth();
+  const { profile, signOut } = useAuth();
   const [showAnnouncements, setShowAnnouncements] = useState(false);
 
   const initials = profile?.full_name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'U';

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase, Announcement } from '../lib/supabase';
+import { supabase, Announcement, Profile } from '../lib/supabase';
 import { X, Bell, Calendar, User } from 'lucide-react';
 
 type Props = {
@@ -23,7 +23,11 @@ export default function AnnouncementsList({ onClose }: Props) {
         .limit(20);
 
       if (error) throw error;
-      setAnnouncements(data || []);
+      const formatted = (data || []).map((a: any) => ({
+        ...a,
+        profiles: Array.isArray(a.profiles) ? a.profiles[0] : a.profiles,
+      }));
+      setAnnouncements(formatted);
     } catch (error) {
       console.error('Error fetching announcements:', error);
     } finally {
@@ -89,7 +93,7 @@ export default function AnnouncementsList({ onClose }: Props) {
                   <div className="flex items-center space-x-4 text-xs text-gray-400">
                     <div className="flex items-center space-x-1">
                       <User className="w-3.5 h-3.5" />
-                      <span>{announcement.profiles?.full_name || 'Admin'}</span>
+                      <span>{((Array.isArray(announcement.profiles) ? announcement.profiles[0] : announcement.profiles) as Profile | null)?.full_name || 'Admin'}</span>
                     </div>
                     <div className="flex items-center space-x-1">
                       <Calendar className="w-3.5 h-3.5" />

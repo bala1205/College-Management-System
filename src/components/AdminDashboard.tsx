@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Layout } from './Layout';
 import { supabase, Profile, Student, Staff, Announcement, Subject } from '../lib/supabase';
-import { Users, GraduationCap, Briefcase, BookOpen, Bell, Plus, Trash2, X, Check, PieChart, TrendingUp } from 'lucide-react';
+import { Users, GraduationCap, Briefcase, BookOpen, Bell, Plus, Trash2, X, PieChart, TrendingUp } from 'lucide-react';
 
 type Tab = 'overview' | 'students' | 'staff' | 'announcements' | 'subjects';
 
@@ -97,19 +97,31 @@ export default function AdminDashboard() {
           .from('students')
           .select('id, user_id, profile_id, roll_number, department, semester, phone, address, created_at, profiles(id, user_id, email, full_name, role, created_at, updated_at)')
           .order('roll_number');
-        setAllStudents(data || []);
+        const formatted = (data || []).map((s: any) => ({
+          ...s,
+          profiles: Array.isArray(s.profiles) ? s.profiles[0] : s.profiles,
+        }));
+        setAllStudents(formatted);
       } else if (tab === 'staff') {
         const { data } = await supabase
           .from('staff')
           .select('id, user_id, profile_id, employee_id, department, designation, phone, created_at, profiles(id, user_id, email, full_name, role, created_at, updated_at)')
           .order('employee_id');
-        setAllStaff(data || []);
+        const formatted = (data || []).map((s: any) => ({
+          ...s,
+          profiles: Array.isArray(s.profiles) ? s.profiles[0] : s.profiles,
+        }));
+        setAllStaff(formatted);
       } else if (tab === 'announcements') {
         const { data } = await supabase
           .from('announcements')
           .select('id, title, content, target_audience, created_by, created_at, updated_at, profiles(id, user_id, email, full_name, role, created_at, updated_at)')
           .order('created_at', { ascending: false });
-        setAnnouncements(data || []);
+        const formatted = (data || []).map((a: any) => ({
+          ...a,
+          profiles: Array.isArray(a.profiles) ? a.profiles[0] : a.profiles,
+        }));
+        setAnnouncements(formatted);
       } else if (tab === 'subjects') {
         const { data } = await supabase
           .from('subjects')
